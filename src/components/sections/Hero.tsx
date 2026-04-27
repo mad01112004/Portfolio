@@ -1,12 +1,10 @@
 import { motion } from 'framer-motion';
 import { ParticlesBackground } from '../ui/ParticlesBackground';
-import { ThreeDModel } from '../ui/ThreeDModel';
 
 export const Hero = () => {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       <ParticlesBackground />
-      <ThreeDModel />
       
       <div className="container mx-auto px-6 md:px-12 z-10 flex flex-col md:flex-row items-center max-w-7xl">
         <div className="w-full flex flex-col items-start text-left">
