@@ -1,8 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-// import emailjs from '@emailjs/browser';
-import { Mail, Phone, Send, Loader2 } from 'lucide-react';
-import { Github, Linkedin, Instagram } from '../ui/Icons';
+import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
+import { Linkedin } from '../ui/Icons';
 
 export const Contact = () => {
   const formRef = useRef<HTMLFormElement>(null);
@@ -16,24 +15,18 @@ export const Contact = () => {
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
-    // Replace these with your actual EmailJS credentials
-    // emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formRef.current, 'YOUR_PUBLIC_KEY')
-    
-    // Simulating API call since keys aren't provided
+    // Simulating API call
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitStatus('success');
       formRef.current?.reset();
-      
       setTimeout(() => setSubmitStatus('idle'), 3000);
     }, 1500);
   };
 
   const socialLinks = [
-    { icon: <Mail size={24} />, href: "mailto:gnanesh1charlin2@gmail.com", label: "Email" },
-    { icon: <Github size={24} />, href: "https://github.com/GnaneshCharlin", label: "GitHub" },
-    { icon: <Linkedin size={24} />, href: "https://www.linkedin.com/in/gnaneshcharlin/", label: "LinkedIn" },
-    { icon: <Instagram size={24} />, href: "https://www.instagram.com/just._.charlieee/", label: "Instagram" }
+    { icon: <Mail size={22} />, href: "mailto:mridhulamanigupta@gmail.com", label: "Email" },
+    { icon: <Linkedin size={22} />, href: "https://www.linkedin.com/in/mridhula-pm/", label: "LinkedIn" },
   ];
 
   return (
@@ -66,13 +59,13 @@ export const Contact = () => {
           </div>
           <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6"></div>
           <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            I'm actively looking for new opportunities in HR, Finance, or Accounting. Feel free to reach out — I'd love to connect!
           </p>
         </motion.div>
 
         <div className="flex flex-col lg:flex-row gap-12 items-center lg:items-stretch">
-          {/* Contact Info & Socials */}
-          <motion.div 
+          {/* Contact Info */}
+          <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -84,29 +77,39 @@ export const Contact = () => {
               <div className="absolute -left-10 -top-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl"></div>
               
               <h3 className="text-2xl font-bold mb-6 text-slate-800 dark:text-slate-200">Contact Information</h3>
-              <div className="space-y-6 mb-8 relative z-10">
-                <a href="tel:9941245014" className="flex items-center gap-4 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
-                  <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+              <div className="space-y-5 mb-8 relative z-10">
+                <a href="tel:6382418137" className="flex items-center gap-4 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
+                  <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary shrink-0">
                     <Phone size={20} />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-slate-500">Phone</p>
-                    <p className="font-medium break-all">+91 9941245014</p>
+                    <p className="text-xs font-medium text-slate-500">Phone</p>
+                    <p className="font-medium">+91 6382418137</p>
                   </div>
                 </a>
 
-                <a href="mailto:gnanesh1charlin2@gmail.com" className="flex items-center gap-4 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
-                  <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+                <a href="mailto:mridhulamanigupta@gmail.com" className="flex items-center gap-4 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
+                  <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary shrink-0">
                     <Mail size={20} />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-slate-500">Email</p>
-                    <p className="font-medium break-all">gnanesh1charlin2@gmail.com</p>
+                    <p className="text-xs font-medium text-slate-500">Email</p>
+                    <p className="font-medium break-all">mridhulamanigupta@gmail.com</p>
                   </div>
                 </a>
+
+                <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                  <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary shrink-0">
+                    <MapPin size={20} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">Location</p>
+                    <p className="font-medium">Kochi, Kerala, India</p>
+                  </div>
+                </div>
               </div>
 
-              <h3 className="text-lg font-bold mb-4 text-slate-800 dark:text-slate-200">Follow Me</h3>
+              <h3 className="text-lg font-bold mb-4 text-slate-800 dark:text-slate-200">Connect With Me</h3>
               <div className="flex gap-4 relative z-10">
                 {socialLinks.map((social, index) => (
                   <a
@@ -121,11 +124,23 @@ export const Contact = () => {
                   </a>
                 ))}
               </div>
+
+              {/* Interests */}
+              <div className="mt-8 relative z-10">
+                <h3 className="text-lg font-bold mb-3 text-slate-800 dark:text-slate-200">Interests</h3>
+                <div className="flex flex-wrap gap-2">
+                  {["Stitching 🧵", "Reading 📚", "Music 🎵", "Community Work 🤝"].map((interest) => (
+                    <span key={interest} className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                      {interest}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </motion.div>
 
           {/* Contact Form */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -165,7 +180,7 @@ export const Contact = () => {
                   name="subject"
                   required
                   className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-slate-800 dark:text-slate-200"
-                  placeholder="How can I help you?"
+                  placeholder="Job Opportunity / Collaboration"
                 />
               </div>
               <div className="mb-6">
@@ -190,7 +205,7 @@ export const Contact = () => {
                     Sending...
                   </>
                 ) : submitStatus === 'success' ? (
-                  'Message Sent Successfully!'
+                  '✅ Message Sent Successfully!'
                 ) : (
                   <>
                     <Send size={20} />

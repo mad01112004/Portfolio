@@ -3,40 +3,42 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const skillsData = [
   {
-    category: "Programming",
+    category: "Accounting Software",
     color: "from-purple-500 to-primary",
     items: [
-      { name: "Python", desc: "Used for AI, ML, backend logic and scripting" },
-      { name: "Java", desc: "Object-oriented programming and system development" }
+      { name: "Tally ERP", desc: "Day-to-day bookkeeping, ledger management, and financial reporting" },
+      { name: "SAP FICO", desc: "Financial Accounting & Controlling module for enterprise finance" },
     ]
   },
   {
-    category: "Web Development",
+    category: "MS Office Suite",
     color: "from-blue-500 to-secondary",
     items: [
-      { name: "HTML", desc: "Semantic markup for accessible, structured web pages" },
-      { name: "CSS", desc: "Styling, animations and responsive layouts" },
-      { name: "React", desc: "Component-based frontend for dynamic UIs" }
+      { name: "MS Excel", desc: "Advanced spreadsheets, pivot tables, and financial data analysis" },
+      { name: "MS Word", desc: "Professional documentation, reports, and correspondence" },
+      { name: "MS PowerPoint", desc: "Business presentations and visual reporting" },
     ]
   },
   {
-    category: "Technologies",
+    category: "Finance & Accounting",
+    color: "from-emerald-500 to-teal-400",
+    items: [
+      { name: "Journal & Ledger", desc: "Recording and maintaining accurate daily financial transactions" },
+      { name: "Balance Sheet", desc: "Preparation and analysis of balance sheets and financial statements" },
+      { name: "BRS", desc: "Bank Reconciliation Statements to ensure financial accuracy" },
+      { name: "GST Compliance", desc: "Observed GST filing procedures and compliance workflows" },
+      { name: "Petty Cash", desc: "Handling and monitoring petty cash and expense tracking" },
+    ]
+  },
+  {
+    category: "HR & Soft Skills",
     color: "from-pink-500 to-rose-400",
     items: [
-      { name: "Machine Learning", desc: "Training and deploying predictive AI models" },
-      { name: "Computer Vision", desc: "Image and video analysis for real-world AI systems" },
-      { name: "IoT", desc: "Connecting hardware sensors with cloud-based platforms" }
-    ]
-  },
-  {
-    category: "Tools & Frameworks",
-    color: "from-orange-500 to-yellow-400",
-    items: [
-      { name: "OpenCV", desc: "Real-time image processing and computer vision pipelines" },
-      { name: "MediaPipe", desc: "Hand, pose and face landmark detection in real-time" },
-      { name: "TensorFlow", desc: "Building and deploying deep learning neural networks" },
-      { name: "PyTorch", desc: "Research-focused deep learning with dynamic computation graphs" },
-      { name: "OCR", desc: "Optical Character Recognition for text extraction from images" }
+      { name: "Attendance & Leave Mgmt", desc: "Managing employee attendance, leaves, and HR documentation" },
+      { name: "Payroll Support", desc: "Assisting payroll inputs and onboarding documentation" },
+      { name: "Leadership", desc: "College Treasurer and ED Cell Member with strong team leadership" },
+      { name: "Communication", desc: "Clear communicator across departments, clients, and management" },
+      { name: "Adaptability", desc: "Quickly adapts to dynamic work environments and new tools" },
     ]
   }
 ];
@@ -61,7 +63,7 @@ const SkillTag = ({ name, desc }: { name: string; desc: string }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.9 }}
             transition={{ duration: 0.15 }}
-            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 text-center"
+            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-52 text-center"
           >
             <div className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium px-3 py-2 rounded-lg shadow-xl">
               {desc}
@@ -86,7 +88,7 @@ export const Skills = () => {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Technical <span className="text-gradient">Skills</span>
+            Professional <span className="text-gradient">Skills</span>
           </h2>
           <p className="text-slate-500 dark:text-slate-400 text-sm mt-2">Hover over any skill to learn more</p>
           <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mt-4"></div>
@@ -116,6 +118,33 @@ export const Skills = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Languages spoken */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-8 glass p-6 rounded-2xl hover-neon"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-1 h-6 rounded-full bg-gradient-to-b from-orange-500 to-yellow-400"></div>
+            <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200">Languages</h3>
+          </div>
+          <div className="flex flex-wrap gap-6">
+            {[
+              { lang: "Tamil", level: "Native", icon: "🌟" },
+              { lang: "English", level: "Fluent", icon: "🌟" },
+              { lang: "Malayalam", level: "Conversational", icon: "✨" },
+            ].map((l) => (
+              <div key={l.lang} className="flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-400/20 text-slate-700 dark:text-slate-300 text-sm font-medium">
+                <span>{l.icon}</span>
+                <span>{l.lang}</span>
+                <span className="text-orange-500 text-xs">— {l.level}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,36 +1,36 @@
 import { motion } from 'framer-motion';
-import { Brain, Trophy, Zap, Code, Lightbulb, MessageCircle } from 'lucide-react';
+import { CheckCircle, TrendingUp, Users, Lightbulb, BookOpen, Star } from 'lucide-react';
 
 const reasons = [
   {
-    icon: <Brain size={28} className="text-primary" />,
-    title: "Strong in AI & Computer Vision",
-    desc: "Deep understanding of ML models, OpenCV, and real-time processing systems."
+    icon: <TrendingUp size={28} className="text-primary" />,
+    title: "Proven Financial Accuracy",
+    desc: "Maintained 100+ daily transactions with a 10% reduction in reconciliation errors and completed audits 2 days early."
   },
   {
-    icon: <Trophy size={28} className="text-yellow-500" />,
-    title: "Multiple 1st Prize Winner",
-    desc: "Proven track record of winning highly competitive hackathons like NEXUM and Aavishkar."
+    icon: <Users size={28} className="text-secondary" />,
+    title: "Hands-on HR Operations",
+    desc: "Currently managing attendance, leave, payroll inputs, and employee records at a fast-growing IT distribution company."
   },
   {
-    icon: <Zap size={28} className="text-secondary" />,
-    title: "Built Real-World Projects",
-    desc: "Developed Assistive AI, IoT tracking systems, and AI fitness coaching platforms."
+    icon: <BookOpen size={28} className="text-emerald-500" />,
+    title: "Strong Accounting Foundation",
+    desc: "Proficient in Tally ERP, SAP FICO, Journal, Ledger, BRS, Balance Sheet, and GST compliance workflows."
   },
   {
-    icon: <Code size={28} className="text-pink-500" />,
-    title: "Full-Stack Capability",
-    desc: "Highly proficient across frontend React, robust Node.js/Python backends, and AI integrations."
+    icon: <CheckCircle size={28} className="text-pink-500" />,
+    title: "Detail-Oriented & Reliable",
+    desc: "Consistently delivers accurate reports, spreadsheets, and documentation with minimal errors under tight deadlines."
   },
   {
     icon: <Lightbulb size={28} className="text-orange-500" />,
-    title: "Fast Learner & Problem Solver",
-    desc: "Highly adaptable to new technologies, always focused on optimized and scalable solutions."
+    title: "Fast Learner & Adaptable",
+    desc: "Quickly adapts to new tools and environments. Comfortable working across finance, HR, and admin functions."
   },
   {
-    icon: <MessageCircle size={28} className="text-cyan-500" />,
-    title: "Communication & Adaptability",
-    desc: "Clearly explains complex technical concepts to any audience, while thriving in dynamic environments — quickly picking up new tools and delivering results both solo and in teams."
+    icon: <Star size={28} className="text-yellow-500" />,
+    title: "Leadership & Team Spirit",
+    desc: "College Treasurer, ED Cell Member, and Class Volunteer — proven ability to lead and collaborate effectively."
   }
 ];
 
@@ -78,7 +78,7 @@ export const WhyHireMe = () => {
           className="mt-16 text-center"
         >
           <a href="#contact" className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold hover:shadow-[0_0_20px_rgba(147,51,234,0.6)] transition-all transform hover:-translate-y-1">
-            <span className="text-xl">👉</span> Let's build something impactful together
+            <span className="text-xl">👉</span> Let's work together!
           </a>
         </motion.div>
       </div>

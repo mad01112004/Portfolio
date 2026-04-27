@@ -7,7 +7,7 @@ const navLinks = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
+  { name: 'Work', href: '#projects' },
   { name: 'Experience', href: '#experience' },
   { name: 'Contact', href: '#contact' },
 ];
@@ -25,7 +25,6 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -53,12 +52,12 @@ export const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center max-w-7xl">
-        <a 
-          href="#home" 
-          className="text-2xl font-bold text-gradient tracking-tight z-50" 
+        <a
+          href="#home"
+          className="text-2xl font-bold text-gradient tracking-tight z-50"
           onClick={(e) => handleNavClick(e, '#home')}
         >
-          GC
+          M<span className="text-slate-800 dark:text-white">.</span>PM
         </a>
 
         {/* Desktop Nav */}

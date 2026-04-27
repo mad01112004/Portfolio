@@ -1,23 +1,15 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ParticlesBackground } from '../ui/ParticlesBackground';
 import { ThreeDModel } from '../ui/ThreeDModel';
 
 export const Hero = () => {
-  const [showEasterEgg, setShowEasterEgg] = useState(false);
-
-  const triggerEasterEgg = () => {
-    setShowEasterEgg(true);
-    setTimeout(() => setShowEasterEgg(false), 3000);
-  };
-
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       <ParticlesBackground />
       <ThreeDModel />
       
       <div className="container mx-auto px-6 md:px-12 z-10 flex flex-col md:flex-row items-center max-w-7xl">
-        <div className="w-full md:w-2/3 flex flex-col items-start text-left">
+        <div className="w-full flex flex-col items-start text-left">
           <div className="flex flex-wrap items-center gap-4 mb-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -25,7 +17,7 @@ export const Hero = () => {
               transition={{ duration: 0.5 }}
               className="inline-block px-4 py-1.5 rounded-full glass border-primary/30 text-primary font-medium tracking-wider text-sm"
             >
-              Welcome to GC's World
+              Welcome to Mridhula's Portfolio
             </motion.div>
             
             <motion.div
@@ -48,7 +40,7 @@ export const Hero = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-5xl md:text-7xl font-bold mb-4"
           >
-            Gnanesh <span className="text-gradient">Charlin A</span>
+            Mridhula <span className="text-gradient">PM</span>
           </motion.h1>
           
           <motion.h2
@@ -57,8 +49,8 @@ export const Hero = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-2xl md:text-3xl font-semibold text-slate-600 dark:text-slate-400 mb-6"
           >
-            Aspiring Software Engineer & <br className="hidden md:block" />
-            Computer Vision Engineer
+            HR & Finance Executive <br className="hidden md:block" />
+            @ Cyberdisti Pvt. Ltd., Kochi
           </motion.h2>
           
           <motion.p
@@ -67,7 +59,7 @@ export const Hero = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mb-10 leading-relaxed"
           >
-            "Building intelligent AI systems that solve real-world problems using Computer Vision and scalable backend technologies."
+            "Detail-oriented B.Com graduate with strong foundations in accounting, finance, HR operations, and administrative support — skilled in Tally, SAP FICO, and MS Office."
           </motion.p>
           
           <motion.div
@@ -89,7 +81,7 @@ export const Hero = () => {
               download
               className="px-8 py-3 rounded-full glass font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border-primary/30"
             >
-              Download Resume
+              Download CV
             </a>
             <a 
               href="#contact" 
@@ -99,39 +91,6 @@ export const Hero = () => {
             </a>
           </motion.div>
         </div>
-        
-        {/* Profile Image placeholder area */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="w-full md:w-1/3 mt-16 md:mt-0 flex justify-center relative"
-        >
-          <div 
-            className="relative w-64 h-64 md:w-80 md:h-80 rounded-full p-1.5 bg-gradient-to-tr from-primary to-secondary shadow-[0_0_30px_rgba(147,51,234,0.3)] cursor-pointer group"
-            onClick={triggerEasterEgg}
-          >
-            <div className="w-full h-full rounded-full bg-dark flex items-center justify-center overflow-hidden relative transform transition-transform duration-500 group-hover:scale-[0.98]">
-              {/* Replace with actual image later */}
-              <img src="/profile.jpg" alt="Gnanesh Charlin" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-primary/10 mix-blend-overlay group-hover:bg-transparent transition-colors duration-500"></div>
-            </div>
-          </div>
-
-          {/* Easter Egg Toast */}
-          <AnimatePresence>
-            {showEasterEgg && (
-              <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                className="absolute top-0 right-0 md:-right-10 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-4 py-2 rounded-xl shadow-xl font-bold border border-primary/30 z-20 whitespace-nowrap"
-              >
-                🚀 Always building something exciting!
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
       </div>
     </section>
   );

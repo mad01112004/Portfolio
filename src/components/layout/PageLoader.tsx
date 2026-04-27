@@ -49,7 +49,7 @@ export const PageLoader = () => {
               transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
               className="text-lg font-bold text-gradient"
             >
-              GC
+              MP
             </motion.span>
           </div>
         </motion.div>
